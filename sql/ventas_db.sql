@@ -15,7 +15,7 @@ GO
 
 IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
 begin
-    EXEC [ventas_db].[dbo].[sp_fulltext_database] @action = 'enable'
+EXEC [ventas_db].[dbo].[sp_fulltext_database] @action = 'enable'
 end
 GO
 
@@ -118,28 +118,27 @@ GO
 ALTER DATABASE [ventas_db] SET  READ_WRITE 
 GO
 
---- Tables
+USE [ventas_db]
+GO
 
-CREATE TABLE Countries
-(
+--- Tables
+CREATE TABLE Countries (
     CountryID INT NOT NULL,
     CountryName VARCHAR(25) NOT NULL,
     CONSTRAINT PK_Countries PRIMARY KEY (CountryID)
 );
 GO
 
-CREATE TABLE Categories
-(
+CREATE TABLE Categories (
     CategoryID INT NOT NULL,
-    CategoryName VARCHAR(100) NOT NULL,
+    CategoryName VARCHAR(25) NOT NULL,
     CONSTRAINT PK_Categories PRIMARY KEY (CategoryID)
 );
 GO
 
-CREATE TABLE Cities
-(
+CREATE TABLE Cities (
     CityID INT NOT NULL,
-    CityName VARCHAR(100) NOT NULL,
+    CityName VARCHAR(25) NOT NULL,
     CountryID INT NOT NULL,
     CONSTRAINT PK_Cities PRIMARY KEY (CityID),
     CONSTRAINT FK_Cities_Countries FOREIGN KEY (CountryID) 
@@ -147,8 +146,7 @@ CREATE TABLE Cities
 );
 GO
 
-CREATE TABLE Customers
-(
+CREATE TABLE Customers (
     CustomerID INT NOT NULL,
     FirstName VARCHAR(50) NOT NULL,
     LastName VARCHAR(50) NOT NULL,
@@ -161,8 +159,7 @@ CREATE TABLE Customers
 );
 GO
 
-CREATE TABLE Products
-(
+CREATE TABLE Products (
     ProductID INT NOT NULL,
     ProductName VARCHAR(150) NOT NULL,
     CategoryID INT NOT NULL,
@@ -174,8 +171,7 @@ CREATE TABLE Products
 );
 GO
 
-CREATE TABLE Orders
-(
+CREATE TABLE Orders (
     OrderID INT NOT NULL,
     CustomerID INT NOT NULL,
     OrderDate DATE NOT NULL,
@@ -186,8 +182,7 @@ CREATE TABLE Orders
 );
 GO
 
-CREATE TABLE Order_Details
-(
+CREATE TABLE Order_Details (
     OrderID INT NOT NULL,
     ProductID INT NOT NULL,
     Quantity INT NOT NULL,
@@ -199,4 +194,3 @@ CREATE TABLE Order_Details
         REFERENCES Products(ProductID)
 );
 GO
-
