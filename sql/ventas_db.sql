@@ -124,7 +124,7 @@ GO
 --- Tables
 CREATE TABLE Countries (
     CountryID INT NOT NULL,
-    CountryName VARCHAR(25) NOT NULL,
+    CountryName VARCHAR(70) NOT NULL,
     CONSTRAINT PK_Countries PRIMARY KEY (CountryID)
 );
 GO
@@ -153,9 +153,12 @@ CREATE TABLE Customers (
     Email VARCHAR(100) NULL,
     Phone VARCHAR(50) NULL,
     CountryID INT NOT NULL,
+    CityID INT NOT NULL,
     CONSTRAINT PK_Customers PRIMARY KEY (CustomerID),
-    CONSTRAINT FK_Customers_Countries FOREIGN KEY (CountryID) 
-        REFERENCES Countries(CountryID)
+    CONSTRAINT FK_Customers_Countries FOREIGN KEY (CountryID)
+        REFERENCES Countries(CountryID),
+    CONSTRAINT FK_Customers_Cities FOREIGN KEY (CityID)
+        REFERENCES Cities(CityID)
 );
 GO
 
@@ -194,3 +197,4 @@ CREATE TABLE Order_Details (
         REFERENCES Products(ProductID)
 );
 GO
+

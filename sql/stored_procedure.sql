@@ -1,9 +1,9 @@
 USE  ventas_db;
 GO
 
-CREATE PROCEDURE sp_load_country(
+CREATE PROCEDURE usp_load_country (
   @CountryId INT,
-  @CountryName VARCHAR(25)
+  @CountryName VARCHAR(70)
 )
 AS
 BEGIN
@@ -15,7 +15,7 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE sp_load_category(
+CREATE PROCEDURE usp_load_category(
   @CategoryId INT,
   @CategoryName VARCHAR(25)
 )
@@ -29,7 +29,7 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE sp_load_city(
+CREATE PROCEDURE usp_load_city(
   @CityId INT,
   @CountryId INT,
   @CityName VARCHAR(25)
@@ -44,25 +44,26 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE sp_load_customer(
+CREATE PROCEDURE usp_load_customer(
   @CustomerID INT,
   @FirstName VARCHAR(50),
   @LastName VARCHAR(50),
   @Email VARCHAR(100),
   @Phone VARCHAR(50),
-  @CountryID INT
+  @CountryID INT,
+  @CityID INT
 )
 AS
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM Customers WHERE CustomerID = @CustomerID)
   BEGIN
-    INSERT INTO Customers (CustomerID, FirstName, LastName, Email, Phone, CountryID)
-    VALUES (@CustomerID, @FirstName, @LastName, @Email, @Phone, @CountryID);
+    INSERT INTO Customers (CustomerID, FirstName, LastName, Email, Phone, CountryID, CityID)
+    VALUES (@CustomerID, @FirstName, @LastName, @Email, @Phone, @CountryID, @CityID);
   END
 END
 GO
 
-CREATE PROCEDURE sp_load_product(
+CREATE PROCEDURE usp_load_product(
   @ProductID INT,
   @ProductName VARCHAR(150),
   @CategoryID INT,
@@ -79,7 +80,7 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE sp_load_order(
+CREATE PROCEDURE usp_load_order(
   @OrderID INT,
   @CustomerID INT,
   @OrderDate DATE,
@@ -95,7 +96,7 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE sp_load_order_detail(
+CREATE PROCEDURE usp_load_order_detail(
   @OrderID INT,
   @ProductID INT,
   @Quantity INT,
@@ -103,7 +104,6 @@ CREATE PROCEDURE sp_load_order_detail(
 )
 AS
 BEGIN
-  -- Nota: En tablas de relación, validamos por la llave primaria compuesta
   IF NOT EXISTS (SELECT 1 FROM Order_Details WHERE OrderID = @OrderID AND ProductID = @ProductID)
   BEGIN
     INSERT INTO Order_Details (OrderID, ProductID, Quantity, TotalPrice)
